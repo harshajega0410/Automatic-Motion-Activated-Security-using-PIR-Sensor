@@ -61,11 +61,61 @@ Step 7: Save Your Work
 
 # Code:
 
+```cpp
+#define PIR_PIN 2
+#define LED_PIN 13
 
+int motionState = LOW;
+
+void setup()
+{
+    pinMode(PIR_PIN, INPUT);
+
+    pinMode(LED_PIN, OUTPUT);
+
+    digitalWrite(LED_PIN, LOW);
+
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    motionState = digitalRead(PIR_PIN);
+
+    if (motionState == HIGH)
+    {
+        digitalWrite(LED_PIN, HIGH);
+        Serial.println("Motion Detected!");
+    }
+    else
+    {
+
+        digitalWrite(LED_PIN, LOW);
+        Serial.println("No Motion");
+    }
+
+    delay(200);
+}
+```
+### Tinkercad Code
+<img width="355" height="243" alt="image" src="https://github.com/user-attachments/assets/ea9a4308-4bed-400e-92aa-acff783ae017" />
+
+## WORKING PRINCIPLE
+1. The PIR sensor detects changes in infrared radiation emitted by warm objects such as the human body.
+2. The Fresnel lens focuses the infrared radiation onto the pyroelectric sensing elements inside the sensor.
+3. When a person moves within the detection range, the infrared radiation pattern changes.
+4. The PIR sensor generates a HIGH signal at its OUT pin when motion is detected.
+5. The Arduino Uno continuously reads the sensor output through digital pin 2.
+6. When the input becomes HIGH, the Arduino switches ON the built-in LED connected to pin 13.
+7. When the input becomes LOW, the Arduino switches OFF the LED.
+8. This process repeats continuously to provide automatic motion detection.
 
 # Output:
 
+<img width="985" height="557" alt="image" src="https://github.com/user-attachments/assets/82d8dd13-5d83-4b5c-81ed-7eee54a81ff3" />
 
+### Software Output
+<img width="738" height="776" alt="image" src="https://github.com/user-attachments/assets/1c1bcbfb-8f6e-4ba5-9afd-2e511565543a" />
 
 
 # Result:
